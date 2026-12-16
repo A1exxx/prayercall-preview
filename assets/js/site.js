@@ -107,7 +107,7 @@
     tick();
   });
 
-  // Молитвенная карта: отметка сохраняется в браузере посетителя
+  // Молитвенная карта: отметка сохраняется в браузере посетителя и на сайте (для статистики в админке)
   var form = document.querySelector("[data-join]");
   var map = document.querySelector("[data-map]");
   if (form && map) {
@@ -131,10 +131,72 @@
       layer.textContent = "";
       layer.appendChild(c);
     }
+    // Учёт отметок на сервере: адрес задаёт модуль WordPress, в копии сайта его нет и ничего не отправляется.
+    // Один браузер = один участник: у браузера случайный номер, повторная отметка заменяет прежнюю.
+    function uid() {
+      var id = localStorage.getItem("prayercall-uid");
+      if (!id) {
+        var b = crypto.getRandomValues(new Uint8Array(16));
+        id = Array.prototype.map.call(b, function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+        localStorage.setItem("prayercall-uid", id);
+      }
+      return id;
+    }
+    function send(mark) {
+      if (!window.PCNL_JOIN) return;
+      try {
+        fetch(window.PCNL_JOIN, {
+          method: "POST",
+          credentials: "omit",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: uid(), lat: mark.lat, lon: mark.lon, label: mark.label }),
+        }).then(function (r) {
+          if (!r.ok) return;
+          loadAll(true);
+          var now = JSON.parse(localStorage.getItem(KEY) || "null");
+          if (now && now.label === mark.label) {
+            now.sent = 1;
+            localStorage.setItem(KEY, JSON.stringify(now));
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    // Точки всех, кто присоединился: по странам, размер по числу людей. Берутся с сайта, в копии их нет.
+    var all = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    all.setAttribute("class", "pins all");
+    layer.parentNode.insertBefore(all, layer);
+    var ru = (document.documentElement.lang || "").indexOf("ru") === 0;
+    function loadAll(fresh) {
+      if (!window.PCNL_JOIN || !window.fetch) return;
+      fetch(window.PCNL_JOIN.replace(/\/join$/, "/marks") + (fresh ? "?t=" + Date.now() : ""), { credentials: "omit" })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (list) {
+          if (!Array.isArray(list)) return;
+          var ns = "http://www.w3.org/2000/svg";
+          all.textContent = "";
+          list.forEach(function (m) {
+            var x = ((m.lon + 180) / 360) * dims[0];
+            var y = ((dims[2] - m.lat) / (dims[2] - dims[3])) * dims[1];
+            var c = document.createElementNS(ns, "circle");
+            c.setAttribute("class", "pin");
+            c.setAttribute("cx", x.toFixed(1));
+            c.setAttribute("cy", y.toFixed(1));
+            c.setAttribute("r", String(Math.min(14, 5 + Math.log(m.n) * 2.2).toFixed(1)));
+            var t = document.createElementNS(ns, "title");
+            t.textContent = (ru ? m.ru : m.en) + ": " + m.n;
+            c.appendChild(t);
+            all.appendChild(c);
+          });
+        })
+        .catch(function () {});
+    }
+    loadAll(false);
     function restore() {
       try {
         var saved = JSON.parse(localStorage.getItem(KEY) || "null");
         if (saved) {
+          if (!saved.sent) send(saved);
           place(saved.lat, saved.lon, saved.label);
           msg.textContent = msg.getAttribute("data-done") + " " + saved.label;
         }
@@ -154,9 +216,11 @@
       var label = city ? city + ", " + country : country;
       place(parts[0], parts[1], label);
       msg.textContent = msg.getAttribute("data-done") + " " + label;
+      var mark = { lat: parts[0], lon: parts[1], label: label };
       try {
-        localStorage.setItem(KEY, JSON.stringify({ lat: parts[0], lon: parts[1], label: label }));
+        localStorage.setItem(KEY, JSON.stringify(mark));
       } catch (err) {}
+      send(mark);
     });
     restore();
   }

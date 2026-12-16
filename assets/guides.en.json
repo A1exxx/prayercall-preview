@@ -1,0 +1,112 @@
+[
+ {
+  "id": "2238",
+  "kind": "Prayer guide",
+  "title": "For Such a Time as This... Awaken to His Reality",
+  "desc": "These three weeks remind us that God's awakening begins personally, spreads through our communities, and extends across society, releasing His reality for a time such as this.",
+  "cover": "assets/covers/2238.webp",
+  "files": [
+   {
+    "code": "RUS",
+    "src": "sdm:2238"
+   }
+  ]
+ },
+ {
+  "id": "1989",
+  "kind": "Prayer guide",
+  "title": "Walking In His Presence Daily",
+  "desc": "Relationships are forged when people walk through life together—its ups and downs, its joys and challenges. It’s no different with God. Intimacy happens when we sit at His feet, look into His eyes, hear His voice, and lose ourselves in the wonder of His presence.",
+  "cover": "assets/covers/1989.webp",
+  "files": [
+   {
+    "code": "ENG",
+    "src": "sdm:1989"
+   },
+   {
+    "code": "RUS",
+    "src": "sdm:1966"
+   },
+   {
+    "code": "UKR",
+    "src": "sdm:1973"
+   },
+   {
+    "code": "FRA",
+    "src": "sdm:2047"
+   },
+   {
+    "code": "ESP",
+    "src": "sdm:2019"
+   },
+   {
+    "code": "IND",
+    "src": "sdm:2050"
+   },
+   {
+    "code": "MAL",
+    "src": "sdm:2178"
+   },
+   {
+    "code": "TAM",
+    "src": "sdm:2100"
+   },
+   {
+    "code": "HIN",
+    "src": "sdm:2053"
+   }
+  ]
+ },
+ {
+  "id": "1616",
+  "kind": "Prayer guide",
+  "title": "Called to Fight to Victory",
+  "desc": "Through the example of the fearless leader Joshua, we will see how to stand firm in spiritual warfare against a hostile and furious world, and to be a victor! We are called to win victories over sin, the flesh and our enemies, and to win victories for people's lives by inviting them into the freedom from sin that the Lord gives! We are called to fight to victory!",
+  "cover": "assets/covers/1616-en.webp",
+  "files": [
+   {
+    "code": "RUS",
+    "src": "sdm:1616"
+   }
+  ]
+ },
+ {
+  "id": "1212",
+  "kind": "Prayer guide",
+  "title": "21 Promises of Christ",
+  "desc": "God's promises are the foundation and unshakable ground of our faith and life; each of His promises flows from His perfect and good character.",
+  "cover": "assets/covers/1212-en.webp",
+  "files": [
+   {
+    "code": "RUS",
+    "src": "sdm:1212"
+   }
+  ]
+ },
+ {
+  "id": "1224",
+  "kind": "Prayer guide",
+  "title": "A Man After God's Heart",
+  "desc": "\"When You said, 'Seek My face,' my heart said to You, 'Your face, Lord, I will seek'\" (Psalm 27:8). This was David's response to the Lord's call.",
+  "cover": "assets/covers/1224-en.webp",
+  "files": [
+   {
+    "code": "RUS",
+    "src": "sdm:1224"
+   }
+  ]
+ },
+ {
+  "id": "1228",
+  "kind": "Prayer guide",
+  "title": "Spirit Walk",
+  "desc": "The \"Spirit Walk\" guide offers a structure of daily homework that will prompt you to apply the truth you discover, not only to understand who the Holy Spirit is...",
+  "cover": "assets/covers/1228-en.webp",
+  "files": [
+   {
+    "code": "RUS",
+    "src": "sdm:1228"
+   }
+  ]
+ }
+]
